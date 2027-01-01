@@ -10,6 +10,26 @@ const presets = [
 let active = 0;
 let state;
 const drawing = byId('drawing');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const copyPath = document.querySelector('#copy path');
+const copyShape = copyPath.getAttribute('d');
+const checkShape = 'M4 12L10 18L21 6';
+const morph = window.Morphicons?.createMorph(copyPath, copyShape, {reducedMotion: 'user'});
+let feedbackTimer;
+let copied = false;
+
+function setCopyIcon(instant = false) {
+  const d = copied ? checkShape : copyShape;
+  if (!morph) copyPath.setAttribute('d', d);
+  else if (instant) morph.set(d);
+  else morph.morphTo(d, 'snappy');
+}
+
+reduced.addEventListener('change', () => {
+  if (!reduced.matches) return;
+  document.getAnimations().forEach(a => a.cancel());
+  setCopyIcon(true);
+});
 
 // Resolve a ring into smooth Bézier arcs, then scale and rotate successive rings.
 function render(svg, settings, thumbnail = false) {
@@ -57,6 +77,18 @@ function select(index) {
   state = {...presets[index]};
   [...byId('library').children].forEach((b, i) => b.setAttribute('aria-pressed', i === active));
   update();
+  // Only animate the preview. The underlying SVG is ready to export immediately.
+  if (reduced.matches || !drawing.animate) return;
+  [...drawing.children].forEach((path, i) => {
+    const t = i / (state.lines - 1);
+    const angle = state.twist * t - 16;
+    const scale = 1 - .57 * t;
+    path.animate([
+      {transform: 'rotate(' + (angle - 70) + 'deg) scale(.22)', opacity: 0},
+      {transform: 'rotate(' + angle + 'deg) scale(' + scale + ')', opacity: 1}
+    ], {duration: 480, delay: 240 * t, fill: 'backwards',
+        easing: 'cubic-bezier(.22,.75,.25,1)'});
+  });
 }
 
 presets.forEach((preset, i) => {
@@ -81,6 +113,22 @@ function slider(id, name, min, max, step = 1, unit = '') {
   input.dataset.unit = unit;
   input.setAttribute('aria-label', name);
   input.oninput = () => { state[id] = input.valueAsNumber; update(); };
+  // The readout absorbs excess travel, leaving the native range and its value intact.
+  input.onpointerdown = () => value.getAnimations().forEach(a => a.cancel());
+  input.onpointermove = event => {
+    if (!event.buttons || reduced.matches) return;
+    const {left, right} = input.getBoundingClientRect();
+    const excess = event.clientX - Math.min(right, Math.max(left, event.clientX));
+    value.style.transform = 'translateX(' + 12 * Math.tanh(excess / 80) + 'px)';
+  };
+  input.onlostpointercapture = input.onpointercancel = input.onpointerup = () => {
+    const transform = value.style.transform;
+    value.style.transform = '';
+    if (transform && !reduced.matches && value.animate) {
+      value.animate([{transform}, {transform: 'translateX(0)'}],
+        {duration: 280, easing: 'cubic-bezier(.15,1.65,.32,1)'});
+    }
+  };
   byId(id === 'weight' ? 'stroke' : 'params').append(label, input);
 }
 slider('lobes', 'Lobes', 2, 14);
@@ -98,11 +146,35 @@ for (const [name, color] of Object.entries(palette)) {
   byId('inks').append(button);
 }
 byId('reset').onclick = () => select(active);
-byId('save').onclick = () => {
+function exportSource() {
   const copy = drawing.cloneNode(true);
   copy.setAttribute('width', 640);
   copy.setAttribute('height', 640);
-  const svg = new XMLSerializer().serializeToString(copy);
+  return new XMLSerializer().serializeToString(copy);
+}
+byId('copy').onclick = async () => {
+  const button = byId('copy');
+  if (button.getAttribute('aria-busy') === 'true') return;
+  button.setAttribute('aria-busy', 'true');
+  clearTimeout(feedbackTimer);
+  try {
+    await navigator.clipboard.writeText(exportSource());
+    copied = true;
+    byId('feedback').textContent = 'SVG copied';
+  } catch {
+    copied = false;
+    byId('feedback').textContent = 'Copy unavailable. Use Export SVG.';
+  }
+  button.removeAttribute('aria-busy');
+  setCopyIcon();
+  feedbackTimer = setTimeout(() => {
+    copied = false;
+    setCopyIcon();
+    byId('feedback').textContent = '';
+  }, copied ? 1600 : 4000);
+};
+byId('save').onclick = () => {
+  const svg = exportSource();
   const link = document.createElement('a');
   link.download = state.name.toLowerCase() + '.svg';
   link.href = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));

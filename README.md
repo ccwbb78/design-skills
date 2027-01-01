@@ -6,6 +6,14 @@
 
 **One UI design skill for web, mobile and desktop.** Give the model freedom over composition, colour and interaction, with concrete checks for spacing, type, contrast and input methods.
 
+## 动效 · Motion
+
+默认给主要内容或操作结果设计一段鲜明的动作。可以直接要求「动效克制些」「只做操作反馈」或「关闭动效」。系统启用减少动态效果时，保留清晰的静态反馈。
+
+[查看动效演示 / Watch the demo](https://github.com/ccwbb78/design-skills/releases/download/v1.1.0/motion.mp4) · [按场景选组件 / Motion guide](ui-designer/references/motion.md)
+
+Expressive motion is the default. Ask for subtler feedback or a static interface. All three demos respect reduced motion.
+
 ## 三个可交互实例 · Examples
 
 [下载全部示例 / Download demos](https://github.com/ccwbb78/design-skills/releases/latest/download/examples.zip) · 解压后打开任一目录中的 `index.html`。均为离线浏览器原型，无需构建。
@@ -13,21 +21,21 @@ Unzip and open any example’s `index.html` in a browser. No build step or netwo
 
 ### [Offprint](examples/offprint) · 版画档案 / Print archive
 
-让作品决定页面比例。衬线标题与图版分栏，窄屏先看画，再读工艺。用箭头或目录切换三张原创图版。
+用箭头或目录切换三张原创图版。斜向揭幕模拟油墨铺过纸面的过程，标题分组跟进，回翻时方向反转。
 Browse three original prints. The artwork sets the scale, with print details below the plate on narrow screens.
 
 ![Offprint 版画档案的落日图版 / Tidal Forms in the print archive](images/offprint.png)
 
 ### [Loom](examples/loom) · 桌面曲线编辑器 / Desktop curve editor
 
-预设和检查器分居两侧，中心画布随窗口伸缩。切换预设，调节曲线、颜色和线宽，导出透明 SVG。
+切换预设看线条依次旋开。拖动时画布立即响应，复制成功后图标变成对勾。浏览器不允许写入剪贴板时仍可导出 SVG。
 Choose a preset, tune the geometry and stroke, then export the result as a transparent SVG.
 
 ![Loom 的画布、预设和参数面板 / Loom workspace with a generated line drawing](images/loom.png)
 
 ### [汐渡](examples/ferry) · 手机时刻表 / Mobile ferry timetable
 
-按列比较出发和到达时间，整行可点。交换港口、切换日期，试试停航、无班次和详情抽屉。航线与时间均为虚构。
+交换港口，观察两端地名错身换位。连点日期看选中标记跟随，再打开班次详情。航线与时间均为虚构。
 Swap ports, change dates and inspect a sailing. Includes cancellations and an unpublished schedule. All travel data is fictional.
 
 <p>
@@ -60,6 +68,8 @@ The [npm package on GitHub Packages](https://github.com/ccwbb78/design-skills/pa
 
 ## 设计参考 · Design references
 
+- [React Bits](https://reactbits.dev/get-started/index) · [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) · [Bencho](https://bencho.dev/) · 分组入场、选中态跟随和弹性反馈的设计参考，示例独立实现 / Motion references, independently implemented
+- [Morphicons](https://www.morphicons.com/docs) · Loom 的复制图标使用 [MIT 授权](examples/loom/vendor/morphicons.LICENSE)的 `morphicons@2.0.2`。离线版由 esbuild 0.28.2 将 `morphicons/dom` 的 `createMorph` 打包为全局变量 `Morphicons` / Bundled for offline copy feedback
 - [Linear 设计复盘](https://linear.app/now/how-we-redesigned-the-linear-ui) · 面板、导航与工作区的主次和密度 / Panel hierarchy and density
 - [IBM Carbon](https://carbondesignsystem.com/elements/spacing/overview/) · 用间距表达分组 / Grouping through spacing
 - [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/buttons) · [Android Accessibility](https://developer.android.com/guide/topics/ui/accessibility/apps) · 触控目标 / Touch targets

@@ -8,11 +8,11 @@ header, .ports { padding: 16px var(--pad); background: var(--sun) }
 header { flex-wrap: wrap; padding-top: calc(16px + env(safe-area-inset-top)); font-size: .8125rem }
 h1, h2 { margin: 0 }
 h1 { gap: 8px; font-size: 1.25rem; letter-spacing: .05em }
-svg { width: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round }
+svg:not(.harbour) { width: 24px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round }
 .ports { font-size: .875rem; padding-bottom: 0 }
 .ports div:last-child { text-align: right }
 strong { display: block; font-size: clamp(1.5rem,8vw,2rem); line-height: 1.25; margin-top: 4px }
-img { width: 100%; height: auto; display: block; background: var(--sun) }
+.harbour { width: 100%; height: auto; display: block; background: var(--sun) }
 button { display: grid; place-items: center; font: inherit; color: inherit; background: none; padding: 0; cursor: pointer; border: 0; min-height: 48px; min-width: 48px }
 :focus-visible { outline: 3px solid #ae3d11; outline-offset: -3px }
 #reverse { border-radius: 50%; border: 1px solid }
@@ -20,7 +20,10 @@ button { display: grid; place-items: center; font: inherit; color: inherit; back
 nav { flex-wrap: wrap; padding: 0 16px; border-bottom: var(--line) }
 nav button { flex: 1 0 4rem; padding: 12px 4px; border-bottom: 3px solid transparent; color: var(--muted); font-size: .875rem }
 nav b { font-size: 1.125rem; font-variant-numeric: tabular-nums }
-nav [aria-pressed=true] { border-color: currentColor; color: var(--sea); font-weight: bold; background: #f2f6ef }
+nav { position: relative; isolation: isolate; overflow: clip }
+nav button { position: relative }
+nav [aria-pressed=true] { color: var(--sea); font-weight: bold }
+nav i { position: absolute; inset: 0 0 -3px; z-index: -1; background: #e2efe6; border-bottom: 3px solid; pointer-events: none }
 .list { padding: 24px var(--pad) 0 }
 h2 { font-size: 1rem; line-height: 24px; margin-bottom: 8px }
 #sailings button { display: grid; grid-template-columns: 1fr 1fr 1fr auto; justify-items: start; text-align: left; width: 100%; border-bottom: var(--line); padding: 16px 0; gap: 8px }
@@ -41,6 +44,19 @@ dl { margin: 20px 0 24px }
 dl div { border-top: var(--line); padding: 12px 0 }
 dd { margin: 0; font-weight: 600 }
 .done { width: 100%; background: var(--sea); color: white; border-radius: 12px }
+@media (prefers-reduced-motion: no-preference) {
+  #reverse, #sailings button { transition: transform 120ms, background-color 120ms }
+  #reverse:active, #sailings button:enabled:active { transform: scale(.97) }
+  dialog[open] { animation: dock 320ms cubic-bezier(.2,.8,.2,1) }
+  dialog[open]::backdrop { animation: dim 220ms ease-out }
+  #sailings button { animation: arrive 260ms ease-out backwards }
+  #sailings button:nth-child(2) { animation-delay: 35ms }
+  #sailings button:nth-child(3) { animation-delay: 70ms }
+  #sailings button:nth-child(4) { animation-delay: 105ms }
+}
+@keyframes arrive { from { transform: translateY(12px) } }
+@keyframes dock { from { transform: translateY(100%) } }
+@keyframes dim { from { opacity: 0 } }
 @media (max-width: 23rem) {
   :root { --pad: 16px }
   time { font-size: 1.375rem }
@@ -54,3 +70,14 @@ dd { margin: 0; font-weight: 600 }
   nav { padding: 0 }
   nav button { flex-basis: 50% }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  #boat { animation: sail 1250ms cubic-bezier(.18,.72,.32,1) }
+  #birds { animation: glide 1600ms ease-out }
+}
+@keyframes sail {
+  from { transform: translate(-105px, 2px) }
+  52% { transform: translate(-16px, -3px) }
+  78% { transform: translate(-4px, 1px) }
+}
+@keyframes glide { from { transform: translate(-44px, 12px) } }

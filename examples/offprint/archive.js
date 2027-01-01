@@ -55,17 +55,56 @@ const plates = [
 
 let current = 0;
 const dialog = document.querySelector('dialog');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const art = get('art');
+const previous = art.cloneNode(false);
+previous.removeAttribute('id');
+previous.setAttribute('aria-hidden', 'true');
+art.before(previous);
+let sequence = [];
+
+function finishTurn() {
+  sequence.forEach(animation => animation.cancel());
+  sequence = [];
+  previous.replaceChildren();
+}
+reduced.addEventListener('change', finishTurn);
+
+// A slanted print pass uncovers the next plate under a single fixed grain layer.
+function reveal(direction) {
+  const ease = 'cubic-bezier(.46, .04, .14, 1)';
+  const edge = direction > 0 ? 'polygon(0 0, 0 0, -16% 100%, 0 100%)'
+    : 'polygon(116% 0, 100% 0, 100% 100%, 100% 100%)';
+  const full = direction > 0 ? 'polygon(0 0, 116% 0, 100% 100%, 0 100%)'
+    : 'polygon(0 0, 100% 0, 100% 100%, -16% 100%)';
+  const pass = art.animate([{clipPath: edge}, {clipPath: full}], {duration: 680, easing: ease});
+  pass.onfinish = () => {
+    if (sequence[0] === pass) previous.replaceChildren();
+  };
+  sequence.push(pass);
+  document.querySelectorAll('h1 > *, #notes').forEach((part, i) => {
+    sequence.push(part.animate([
+      {clipPath: 'inset(100% -20% -5% -20%)', transform: 'translateY(' + (direction * 32) + 'px)'},
+      {clipPath: 'inset(-30% -20% -30% -20%)', transform: 'translateY(0)'}
+    ], {duration: 430, delay: i * 55, fill: 'backwards', easing: ease}));
+  });
+}
 function show(index) {
+  const direction = index < current ? -1 : 1;
+  finishTurn();
+  const animate = !reduced.matches && art.animate;
+  if (animate) previous.append(...art.childNodes);
   current = (index + plates.length) % plates.length;
   const plate = plates[current];
   const [first, last] = plate.title.split(' ');
-  document.querySelector('h1').innerHTML = first + ' <em>' + last + '</em>';
+  document.querySelector('h1').innerHTML = '<span>' + first + '</span> <em>' + last + '</em>';
   get('number').textContent = '0' + (current + 1);
-  get('art').innerHTML = plate.draw();
+  art.innerHTML = '<rect width="500" height="600" fill="#f6edcf"/>' + plate.draw();
   get('print').setAttribute('aria-label', plate.alt);
   get('notes').textContent = plate.notes;
   get('method').textContent = plate.method;
   get('upcoming').textContent = 'Next — ' + plates[(current + 1) % plates.length].title;
+  if (animate) reveal(direction);
 }
 get('next').onclick = () => show(current + 1);
 get('prev').onclick = () => show(current - 1);

@@ -15,7 +15,7 @@ header svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; s
 h1 svg { width: 32px; stroke: var(--accent); stroke-width: 2.5 }
 button { cursor: pointer; color: inherit; background: transparent; border: 1px solid transparent; font: inherit; border-radius: 6px; padding: 0; min-height: 40px }
 button:hover { background: #353738 }
-#save { background: var(--accent); color: #1a271b; font-weight: 600; padding: 0 16px; gap: 8px; margin-left: auto }
+#save { background: var(--accent); color: #1a271b; font-weight: 600; padding: 0 16px; gap: 8px }
 #save:hover { background: #ddffad }
 main { display: grid; grid-template-columns: 224px minmax(0,1fr) 280px; min-height: calc(100svh - 65px) }
 aside { border-right: var(--line); padding: 24px 12px }
@@ -70,3 +70,14 @@ input:not(:last-child), #inks { margin-bottom: 16px }
   button, #inks button { min-height: 44px; min-width: 44px }
   input { height: 44px }
 }
+#copy { justify-content: center; width: 44px; margin-left: auto }
+#copy svg { stroke-linecap: round }
+#feedback:not(:empty) { display: block; position: absolute; z-index: 2; top: 68px; right: 12px; background: var(--accent); color: #172219; padding: 8px 12px; border-radius: 6px; pointer-events: none }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color 160ms, border-color 160ms, transform 140ms }
+  button:active { transform: scale(.96) }
+  #inks button::before { transition: transform 220ms cubic-bezier(.15,1.65,.32,1) }
+  #inks button:hover::before { transform: scale(1.13) }
+  #library button[aria-pressed=true] svg { animation: pick 320ms ease-out }
+}
+@keyframes pick { from { transform: rotate(-18deg) scale(.85) } }

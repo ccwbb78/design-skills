@@ -46,3 +46,13 @@ h2 { font-size: 3rem; margin: 0 0 24px }
   p, dl { order: 1; margin: 0; max-width: none }
   nav span { margin-left: 4px }
 }
+h1 > span { display: inline-block }
+@media (max-width: 56rem) { h1 em { display: inline-block } }
+@media (prefers-reduced-motion: no-preference) {
+  nav button { transition: color 140ms, background-color 140ms, transform 130ms }
+  nav button:active { transform: scale(.9) }
+  dialog[open] { animation: open-index 240ms ease-out }
+}
+@keyframes open-index {
+  from { opacity: 0; transform: translateY(16px) }
+}

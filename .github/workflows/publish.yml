@@ -3,6 +3,12 @@ name: Publish GitHub Package
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (e.g. v1.0.0)
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -11,9 +17,14 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      - name: Validate release tag
+        run: '[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]'
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -22,7 +33,7 @@ jobs:
           package-manager-cache: false
       - name: Check release contents and tag
         run: |
-          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          test "$RELEASE_TAG" = "v$(node -p "require('./package.json').version")"
           test -s ui-designer/SKILL.md
           for script in examples/*/*.js; do node --check "$script"; done
           npm pack --dry-run --ignore-scripts
@@ -31,4 +42,4 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm publish --ignore-scripts
-          npm view "@ccwbb78/design-skills@${GITHUB_REF_NAME#v}" version
+          npm view "@ccwbb78/design-skills@${RELEASE_TAG#v}" version

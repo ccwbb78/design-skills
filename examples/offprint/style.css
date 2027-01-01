@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+:root { --ink: #211f19; --paper: #f8f6ed; --rule: 1px solid #c9c6ba }
+body { background: var(--paper); color: var(--ink); margin: auto; padding: 0 clamp(16px,5vw,80px); max-width: 1600px; font: 1rem/1.5 "Helvetica Neue",Arial,sans-serif }
+header, strong, nav, .label, dl div { display: flex; align-items: center }
+header { padding: 20px 0; gap: 32px; border-bottom: 2px solid }
+strong { font-size: 2rem; letter-spacing: -.045em; gap: 8px }
+strong svg { width: 1em }
+header span { margin-right: auto; color: #605e56 }
+button { font: inherit; font-weight: 500; background: transparent; color: inherit; border: 0; min-height: 44px; padding: 0; cursor: pointer }
+button:hover { color: #b32c10 }
+sup { font: .7rem monospace }
+main { display: grid; grid-template-columns: 5fr 6fr; grid-template-rows: 1fr auto; gap: 40px 6vw; padding: 40px 0 }
+section { align-self: center }
+.label { font: .875rem monospace; text-transform: uppercase; gap: 8px; flex-wrap: wrap; letter-spacing: .05em }
+i { display: block; width: 12px; height: 12px; background: #ee4421; border-radius: 50% }
+h1, h2 { font-family: "Baskerville","Times New Roman",serif; font-weight: 400; letter-spacing: -.045em }
+h1 { font-size: clamp(5rem,10.5vw,10.5rem); line-height: .84; margin: 40px 0 32px }
+em { display: block; font-weight: 400; letter-spacing: -.055em }
+p { max-width: 40ch; font-size: 1.125rem; margin: 0 }
+dl { max-width: 26rem; margin: 40px 0 0; font-size: .94rem }
+dl div { justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 8px 0; border-top: var(--rule) }
+dt { color: #605e56 }
+dd { margin: 0 }
+figure { width: 100%; max-width: max(29rem,calc((100svh - 170px) * 5 / 6)); justify-self: end; grid-area: 1/2/3/3; margin: 0; align-self: center }
+#print { display: block; width: 100%; background: #f6edcf; box-shadow: 0 4px 8px #27200018,0 16px 32px #27200012 }
+nav { gap: 8px; flex-wrap: wrap }
+nav button, form button { width: max(52px, 2.25rem); height: max(52px, 2.25rem); border: 1px solid; border-radius: 50%; font: 1.75rem Arial }
+nav button:hover, form button:hover { color: var(--paper); background: var(--ink) }
+nav span { margin-left: 12px; font-size: .94rem }
+dialog { padding: 32px; background: var(--paper); border: 0; color: inherit; width: min(92%,32rem) }
+dialog::backdrop { background: #15141088 }
+form { float: right }
+h2 { font-size: 3rem; margin: 0 0 24px }
+#content button { display: block; width: 100%; text-align: left; padding: 16px 0; border-top: var(--rule); font-size: 1.25rem }
+@media (max-width: 56rem) {
+  header { gap: 16px; padding: 12px 0; flex-wrap: wrap }
+  header span { display: none }
+  strong { margin-right: auto; font-size: 1.5rem }
+  main { grid-template-columns: 1fr; gap: 24px; padding: 24px 0; max-width: 34rem; margin: auto }
+  section { display: contents }
+  .label { order: -3 }
+  h1 { order: -2; font-size: clamp(3rem,15vw,5rem); margin: 0; line-height: .95 }
+  em { display: inline }
+  figure { max-width: none; grid-area: auto; order: -1 }
+  nav { order: 0 }
+  p, dl { order: 1; margin: 0; max-width: none }
+  nav span { margin-left: 4px }
+}

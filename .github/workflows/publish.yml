@@ -1,0 +1,34 @@
+name: Publish GitHub Package
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          package-manager-cache: false
+      - name: Check release contents and tag
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          test -s ui-designer/SKILL.md
+          for script in examples/*/*.js; do node --check "$script"; done
+          npm pack --dry-run --ignore-scripts
+      - name: Publish and verify version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm publish --ignore-scripts
+          npm view "@ccwbb78/design-skills@${GITHUB_REF_NAME#v}" version

@@ -1,0 +1,14 @@
+{
+  "name": "@ccwbb78/design-skills",
+  "version": "1.0.0",
+  "description": "A compact UI design skill for web, mobile and desktop, with three interactive examples.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccwbb78/design-skills.git"
+  },
+  "files": ["ui-designer", "examples"],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

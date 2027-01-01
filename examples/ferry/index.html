@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>汐渡 · 海岛时刻表</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 23Q9 18 16 23T30 23M2 29Q9 24 16 29T30 29M4 18L2 12 16 7 30 12 28 18M9 9V4H23V9M16 7V18"/></svg>汐渡</h1>
+    <span>海岛时刻表 · 演示</span>
+  </header>
+  <section aria-label="航线">
+    <div class="ports" aria-live="polite">
+      <div>出发<strong id="from"></strong></div>
+      <button id="reverse" aria-label="交换出发和到达港口">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21L16 3M21 16H3L8 21"/></svg>
+      </button>
+      <div>到达<strong id="to"></strong></div>
+    </div>
+    <img src="harbour.svg" width="400" height="158" alt="">
+  </section>
+  <nav aria-label="出发日期"></nav>
+  <section class="list" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <div id="sailings" aria-live="polite"></div>
+  </section>
+  <footer>虚构航线与班次，仅供体验界面</footer>
+</main>
+<dialog aria-labelledby="detail">
+  <form method="dialog"><button aria-label="关闭详情">×</button></form>
+  <span id="date"></span>
+  <h2 id="detail"></h2>
+  <dl></dl>
+  <form method="dialog"><button class="done">返回时刻表</button></form>
+</dialog>
+<script src="schedule.js"></script>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loom — Curve editor</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 11Q8 1 16 8T30 5M2 17Q8 7 16 14T30 11M2 23Q8 13 16 20T30 17M2 29Q8 19 16 26T30 23"/></svg>Loom</h1>
+  <span>Curve editor</span>
+  <button id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export SVG</button>
+</header>
+<main>
+  <aside aria-label="Library">
+    <h2>Presets</h2>
+    <div id="library"></div>
+  </aside>
+  <section aria-label="Drawing">
+    <div><strong id="title"></strong><span id="status" aria-live="polite"></span></div>
+    <div class="stage">
+      <svg id="drawing" viewBox="-320 -320 640 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated line drawing"></svg>
+    </div>
+    <footer><span>640 × 640 px</span><span id="count"></span></footer>
+  </section>
+  <form>
+    <fieldset><legend>Geometry</legend><div id="params"></div></fieldset>
+    <fieldset>
+      <legend>Stroke</legend>
+      <div id="inks"></div>
+      <div id="stroke"></div>
+    </fieldset>
+    <button type="button" id="reset">Reset to preset</button>
+  </form>
+</main>
+<script src="editor.js"></script>
+</html>

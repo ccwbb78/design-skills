@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offprint — Studies in ink</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <strong><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M0 36 15 0h7L7 36zm10 0L25 0h7L17 36zm10 0L35 0h5L27 36z"/></svg>Offprint</strong>
+  <span>Independent print archive</span>
+  <button id="index">Index <sup>03</sup></button>
+  <button id="about">About</button>
+</header>
+<main>
+  <section aria-live="polite">
+    <div class="label"><i></i> Plate <span id="number"></span> / 03</div>
+    <h1></h1>
+    <p id="notes"></p>
+    <dl>
+      <div><dt>Technique</dt><dd id="method"></dd></div>
+      <div><dt>Format</dt><dd>500 × 600 mm</dd></div>
+      <div><dt>Series</dt><dd>Studies in ink, 2026</dd></div>
+    </dl>
+  </section>
+  <figure>
+    <svg id="print" viewBox="0 0 500 600" role="img" aria-label="Featured print">
+      <defs>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+      </defs>
+      <g id="art"></g>
+      <rect width="500" height="600" filter="url(#grain)" opacity=".4" style="mix-blend-mode:multiply"/>
+    </svg>
+  </figure>
+  <nav aria-label="Prints">
+    <button aria-label="Previous print" id="prev">←</button>
+    <button aria-label="Next print" id="next">→</button>
+    <span id="upcoming"></span>
+  </nav>
+</main>
+<dialog aria-labelledby="heading">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="heading"></h2>
+  <div id="content"></div>
+</dialog>
+<script src="archive.js"></script>
+</html>

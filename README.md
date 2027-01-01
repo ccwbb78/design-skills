@@ -1,206 +1,74 @@
-# Design Skills for Claude Code
+# Design Skills
 
-一套专业级 Claude Code 设计技能包，让你的 AI 助手变身为资深 UI/UX 设计师。
+[中文](#安装) · [English](#installation) · [SKILL.md](ui-designer/SKILL.md) · [Releases](https://github.com/ccwbb78/design-skills/releases)
 
-> A professional Claude Code skill pack that turns your AI assistant into a senior UI/UX designer.
+**让模型自己选视觉方向，把间距、对齐和可读性做准。** `ui-designer` 用于设计、实现和评审网站、手机 App 与桌面软件。先看内容和操作，再决定哪里值得大胆、哪里需要克制。品牌指定蓝紫色也可以保留。
 
----
+**One UI design skill for web, mobile and desktop.** Give the model freedom over composition, colour and interaction, with concrete checks for spacing, type, contrast and input methods.
 
-## 🎯 效果展示 / Showcase
+## 三个可交互实例 · Examples
 
-### 使用技能后的效果 / After Using This Skill
+[下载全部示例 / Download demos](https://github.com/ccwbb78/design-skills/releases/latest/download/examples.zip) · 解压后打开任一目录中的 `index.html`。均为离线浏览器原型，无需构建。
+Unzip and open any example’s `index.html` in a browser. No build step or network required.
 
-**科技产品落地页 / Tech Product Landing Page**
+### [Offprint](examples/offprint) · 版画档案 / Print archive
 
-![Tech Product Page](images/1.png)
+让作品决定页面比例。衬线标题与图版分栏，窄屏先看画，再读工艺。用箭头或目录切换三张原创图版。
+Browse three original prints. The artwork sets the scale, with print details below the plate on narrow screens.
 
-**品牌产品页 / Brand Product Page**
+![Offprint 版画档案的落日图版 / Tidal Forms in the print archive](images/offprint.png)
 
-![Brand Product Page](images/2.png)
+### [Loom](examples/loom) · 桌面曲线编辑器 / Desktop curve editor
 
-### 未使用技能 vs 使用技能 / Without Skill vs With Skill
+预设和检查器分居两侧，中心画布随窗口伸缩。切换预设，调节曲线、颜色和线宽，导出透明 SVG。
+Choose a preset, tune the geometry and stroke, then export the result as a transparent SVG.
 
-**没有设计规范的原始页面 / Original page without design guidelines**
+![Loom 的画布、预设和参数面板 / Loom workspace with a generated line drawing](images/loom.png)
 
-![Without Skill](images/3.png)
+### [汐渡](examples/ferry) · 手机时刻表 / Mobile ferry timetable
 
-**应用技能后的专业设计 / Professional design after applying the skill**
+按列比较出发和到达时间，整行可点。交换港口、切换日期，试试停航、无班次和详情抽屉。航线与时间均为虚构。
+Swap ports, change dates and inspect a sailing. Includes cancellations and an unpublished schedule. All travel data is fictional.
 
-![With Skill](images/2.png)
+<p>
+  <img src="images/ferry.png" width="42%" alt="汐渡班次列表 / Sailing times">
+  <img src="images/ferry-detail.png" width="42%" alt="班次详情 / Departure details">
+</p>
 
-> 💡 差异对比：左侧是普通 AI 生成的页面，右侧是应用 Design Skills 后的专业设计。注意排版层级、配色系统、间距节奏和整体视觉品质的显著提升。
->
-> 💡 Contrast: Left is a typical AI-generated page; right is the same concept after applying Design Skills. Notice the dramatic improvement in typography hierarchy, color system, spacing rhythm, and overall visual quality.
+## 安装
 
----
+[下载 ui-designer.zip](https://github.com/ccwbb78/design-skills/releases/latest/download/ui-designer.zip)，解压后把 `ui-designer` 整个文件夹放到下列位置之一。更新已有同名技能前请保留本地改动。示例与截图无需安装。
 
-## 📦 包含技能 / Included Skills
+| 客户端 / Client | 安装后的路径 / Installed path |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/ui-designer/SKILL.md` |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/ui-designer/SKILL.md` |
 
-| 技能 / Skill | 描述 / Description |
-|------|------|
-| [ui-designer](./ui-designer/) | 专业 UI/UX 设计师 — 自动市场调研 + 完整设计方案 + 代码实现 / Professional UI/UX Designer — auto market research + complete design system + code implementation |
+在新会话中描述任务，或显式调用技能。例如在 Claude Code 中输入
 
----
+> /ui-designer 为剧场舞监设计一张暗场使用的平板提示表。要能用键盘插入临时提示，避免演出中误推进。
 
-## 🚀 快速开始 / Quick Start
+## Installation
 
-### 安装 / Installation
+[Download ui-designer.zip](https://github.com/ccwbb78/design-skills/releases/latest/download/ui-designer.zip). Unzip and copy the `ui-designer` folder to the skills directory for your client, as shown above. Preserve any local changes when upgrading. The examples are optional.
 
-将此仓库克隆到你的 Claude Code 技能目录：
+Start a new session and describe the task. For example, in Codex try
 
-Clone this repo into your Claude Code skills directory:
+> $ui-designer Review this desktop photo editor. Keep the existing brand, make batch selection easier to see, and check the keyboard workflow at narrow widths.
 
-```bash
-# 克隆到 skills 目录 / Clone into skills directory
-cd ~/.claude/skills
-git clone https://github.com/ccwbb78/design-skills.git
-```
+The [npm package on GitHub Packages](https://github.com/ccwbb78/design-skills/packages) includes `ui-designer/` and `examples/`. With registry access, install via `npm install @ccwbb78/design-skills --registry=https://npm.pkg.github.com` and copy the skill from `node_modules/@ccwbb78/design-skills/`. The release ZIP is available without registry credentials.
 
-或者手动下载 / Or manually download:
+## 设计参考 · Design references
 
-1. 下载此仓库的 ZIP 文件 / Download the ZIP from this repo
-2. 解压 / Extract
-3. 将 `ui-designer` 文件夹复制到 `~/.claude/skills/` / Copy the `ui-designer` folder to `~/.claude/skills/`
+- [Linear 设计复盘](https://linear.app/now/how-we-redesigned-the-linear-ui) · 面板、导航与工作区的主次和密度 / Panel hierarchy and density
+- [IBM Carbon](https://carbondesignsystem.com/elements/spacing/overview/) · 用间距表达分组 / Grouping through spacing
+- [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/buttons) · [Android Accessibility](https://developer.android.com/guide/topics/ui/accessibility/apps) · 触控目标 / Touch targets
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · 对比度、焦点与重排 / Contrast, focus and reflow
 
-### 使用 / Usage
+<details>
+<summary>旧版展示 / Earlier screenshots</summary>
 
-在 Claude Code 中直接描述你的设计需求，技能会自动激活：
-
-Simply describe your design needs in Claude Code — the skill activates automatically:
-
-```
-# 中文示例 / Chinese Examples
-"帮我设计一个科技产品的落地页"
-"设计一个 SaaS 产品的定价页面"
-"我需要一个暗色风格的个人作品集网站"
-
-# English Examples
-"Design a landing page for a tech product"
-"Create a pricing page for a SaaS product"
-"I need a dark-themed personal portfolio website"
-```
-
-Claude 会自动执行以下流程：
-
-Claude automatically executes this workflow:
-
-1. **市场调研 / Market Research** — 搜索 3-5 个同类型优秀设计作为参考 / Searches 3-5 top designs in the same category as reference
-2. **设计方案 / Design System** — 输出配色、字体、布局、动效的完整方案 / Outputs complete color, typography, layout, and animation specs
-3. **代码实现 / Code Implementation** — 生成可直接运行的 HTML + CSS + JS 代码 / Generates production-ready HTML + CSS + JS code
-
----
-
-## 🎨 技能特色 / Features
-
-| 特色 | 说明 |
-|------|------|
-| 🔍 自动市场调研 / Auto Market Research | 先分析竞品设计，再动手设计，拒绝闭门造车 / Analyzes competitor designs before starting — no designing in a vacuum |
-| 📐 严格设计规范 / Strict Design System | 涵盖图标、排版、配色、布局、动效、响应式等 8 大规范体系 / Covers 8 dimensions: icons, typography, color, layout, animation, responsiveness and more |
-| ✏️ 专业 SVG 图标 / Professional SVG Icons | 禁止使用 emoji，全部使用矢量图标 / No emoji — all icons are vector SVG |
-| 🎭 多风格支持 / Multi-Style Support | 科技硬件、奢侈品牌、极简现代、暗黑未来、活力年轻 5 大风格 / 5 style templates: Tech Hardware, Luxury, Minimal Modern, Dark Futuristic, Vibrant Youth |
-| 🧊 3D 模型集成 / 3D Model Integration | 内置 Google model-viewer 集成方案 / Built-in Google model-viewer integration |
-| ⚡ 代码即设计 / Design as Code | 输出可直接运行的前端代码，所见即所得 / Outputs runnable frontend code — WYSIWYG |
-
----
-
-## 📐 设计规范概要 / Design Spec Summary
-
-### 排版层级 / Typography Hierarchy
-
-| 层级 / Level | 用途 / Purpose | 字号 / Size | 字重 / Weight |
-|------|------|----------|------|
-| H1 | 页面主标题 / Page Title | 42px - 80px | 700+ |
-| H2 | 区块标题 / Section Title | 28px - 52px | 700 |
-| H3 | 卡片/子标题 / Card Title | 17px - 24px | 600-700 |
-| Body | 正文 / Body Text | 14px - 18px | 400 |
-| Caption | 标签/注释 / Label | 11px - 13px | 500-600 |
-
-### 配色变量 / Color Variables
-
-```css
-:root {
-  --primary: #76B900;       /* 主色 / Primary */
-  --primary-dark: #5a8f00;  /* 悬停态 / Hover */
-  --bg: #000000;            /* 背景色 / Background */
-  --surface: #111111;       /* 卡片面板 / Surface */
-  --ink: #ffffff;           /* 主文字 / Text */
-  --ink-light: #a0a0a0;     /* 次要文字 / Muted Text */
-}
-```
-
-### 断点设置 / Breakpoints
-
-| 断点 / Breakpoint | 宽度 / Width | 设备 / Device |
-|------|------|------|
-| 移动端 / Mobile | < 768px | 手机 / Phone |
-| 平板 / Tablet | 768px - 1024px | 平板 / Tablet |
-| 桌面端 / Desktop | > 1024px | 笔记本/台式机 / Laptop/Desktop |
-
----
-
-## 💡 使用技巧 / Tips & Tricks
-
-### 让设计更精准 / Get Better Results
-
-1. **明确风格偏好 / Specify Style** — 告诉 Claude 你想要的风格 / Tell Claude your desired style (e.g., "暗色科技风 / dark tech", "极简白色 / minimal white")
-2. **提供参考案例 / Provide References** — 如果有喜欢的网站，直接告诉 Claude 网址 / Share URLs of sites you like
-3. **指定目标受众 / Define Audience** — 说明产品面向的用户群体 / Describe your target users
-4. **分区块迭代 / Iterate by Section** — 一次只设计一个区块，逐步完善 / Design one section at a time for better results
-
-### 高级用法 / Advanced Usage
-
-```
-# 参考特定品牌 / Reference a specific brand
-"参考 apple.com 的设计语言，为我的耳机产品设计一个落地页"
-"Design a landing page for my headphone product, referencing apple.com's design language"
-
-# 指定风格 / Specify style
-"用暗黑未来风格设计一个区块链项目的首页，主色用霓虹蓝"
-"Design a blockchain project homepage in dark futuristic style with neon blue primary color"
-
-# 改造现有设计 / Redesign existing page
-"帮我把现有页面改造成移动端友好的响应式设计"
-"Redesign this page to be mobile-friendly and responsive"
-```
-
----
-
-## 📁 目录结构 / Project Structure
-
-```
-design-skills/
-├── README.md              ← 你在这里 / You are here
-├── images/                ← 效果截图 / Showcase screenshots
-│   ├── 1.png              ← 科技产品页效果 / Tech product page
-│   ├── 2.png              ← 品牌产品页效果 / Brand product page
-│   └── 3.png              ← 无技能对比图 / Without skill comparison
-├── ui-designer/
-│   └── SKILL.md           ← UI/UX 设计师技能定义 / UI/UX Designer skill definition
-└── ...                    ← 更多技能持续添加中 / More skills coming soon
-```
-
----
-
-## 🤝 贡献 / Contributing
-
-欢迎提交 Issue 和 Pull Request！
-Issues and PRs are welcome!
-
-如果你有好的设计技能想要分享：
-If you have a design skill to share:
-
-1. Fork 此仓库 / Fork this repo
-2. 创建你的技能文件夹（包含 SKILL.md）/ Create your skill folder with a `SKILL.md`
-3. 提交 PR / Submit a PR
-
----
-
-## 📄 许可 / License
+[科技产品页 / Hardware](images/1.png) · [品牌产品页 / Brand](images/2.png) · [原始页面 / Original](images/3.png)
+</details>
 
 MIT License
-
----
-
-> 💡 **Claude Code Skills** 是一种让 Claude 具备专业领域能力的机制。通过定义 SKILL.md 文件，你可以让 Claude 在特定场景下自动切换到专业角色。
->
-> 💡 **Claude Code Skills** is a mechanism that gives Claude domain-specific expertise. By defining a `SKILL.md` file, you can make Claude automatically switch to a specialized role in specific scenarios.
